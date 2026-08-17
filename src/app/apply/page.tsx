@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FilePdfIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import CvUpload from "@/components/application/CvUpload";
 
 type ApplicationData = {
   jobTitle: string;
@@ -12,7 +12,6 @@ type ApplicationData = {
 };
 
 export default function ApplyPage() {
-  const [cvFile, setCvFile] = useState<File | null>(null);
   const [application, setApplication] = useState<ApplicationData>({
     jobTitle: "",
     company: "",
@@ -151,69 +150,21 @@ export default function ApplyPage() {
             <h2 className="text-xl font-semibold">Your CV</h2>
 
             <div className="mt-6">
-              <label
-                htmlFor="cv-upload"
-                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-10 text-center transition hover:bg-gray-50"
-              >
-                <div className="flex items-center gap-2">
-                  <FilePdfIcon size={48} weight="duotone" />
-                  <UploadSimpleIcon size={24} weight="bold" />
-                </div>
-
-                <p className="mt-4 font-medium">
-                  {application.cvFile
-                    ? application.cvFile.name
-                    : "Upload your CV"}
-                </p>
-
-                <p className="mt-2 text-sm text-gray-500">
-                  {application.cvFile
-                    ? "PDF selected"
-                    : "Click to browse • PDF • Max 5 MB"}
-                </p>
-
-                <input
-                  id="cv-upload"
-                  type="file"
-                  accept=".pdf,application/pdf"
-                  className="hidden"
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-
-                    if (!file) return;
-
-                    if (file.type !== "application/pdf") {
-                      alert("Please upload a PDF file.");
-                      return;
-                    }
-
-                    if (file.size > 5 * 1024 * 1024) {
-                      alert("CV must be smaller than 5 MB.");
-                      return;
-                    }
-
-                    setApplication((prev) => ({
-                      ...prev,
-                      cvFile: file,
-                    }));
-                  }}
-                />
-              </label>
-
-              {application.cvFile && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setApplication((prev) => ({
-                      ...prev,
-                      cvFile: null,
-                    }))
-                  }
-                  className="mt-3 text-sm text-red-600 hover:underline"
-                >
-                  Remove CV
-                </button>
-              )}
+              <CvUpload
+                file={application.cvFile}
+                onChange={(file) =>
+                  setApplication((prev) => ({
+                    ...prev,
+                    cvFile: file,
+                  }))
+                }
+                onRemove={() =>
+                  setApplication((prev) => ({
+                    ...prev,
+                    cvFile: null,
+                  }))
+                }
+              />
             </div>
 
             {/* Analyze */}
