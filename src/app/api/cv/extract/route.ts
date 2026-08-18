@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { extractPdfText } from "@/lib/pdf/extract";
+import {extractPdfTextInPatches } from "@/lib/pdf/extract";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const text = await extractPdfText(file);
+    const text = await extractPdfTextInPatches(file);
 
     if (!text) {
       return NextResponse.json(

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import CvUpload from "@/components/application/CvUpload";
 
+
 type ApplicationData = {
   jobTitle: string;
   company: string;
@@ -23,6 +24,24 @@ export default function ApplyPage() {
   const canAnalyze =
     application.jobTitle.trim() !== "" && application.cvFile !== null;
 
+    const handleExtract = async () => {
+  if (!application.cvFile) {
+    return;
+  }
+
+  const formData = new FormData();
+
+  formData.append("file", application.cvFile);
+
+  const response = await fetch("/api/cv/extract", {
+    method: "POST",
+    body: formData,
+  });
+
+  const data = await response.json();
+
+  console.log(data);
+};
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-10">
       <div className="mx-auto max-w-5xl">
@@ -168,13 +187,21 @@ export default function ApplyPage() {
             </div>
 
             {/* Analyze */}
-            <button
+            {/* <button
               type="button"
               disabled={!canAnalyze}
               className="mt-8 w-full rounded-lg px-4 py-3 font-medium text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
             >
               Analyze Application
-            </button>
+            </button> */}
+            <button
+  type="button"
+  disabled={!application.cvFile}
+  onClick={handleExtract}
+  className="mt-8 w-full rounded-lg px-4 py-3 font-medium text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
+>
+  Extract CV Text
+</button>
           </section>
         </div>
       </div>
